@@ -23,13 +23,16 @@ class DomaineController
             return;
         }
 
-        try {
-            if (strtoupper($method) === 'GET') {
+        try 
+        {
+            if (strtoupper($method) === 'GET') 
+            {
                 $this->listerDomaines();
                 return;
             }
 
-            if (strtoupper($method) === 'POST') {
+            if (strtoupper($method) === 'POST') 
+            {
                 $this->ajouterDomaine();
                 return;
             }
@@ -37,7 +40,8 @@ class DomaineController
             header('Allow: GET, POST');
             http_response_code(405);
             echo json_encode(['success' => false, 'message' => 'Méthode non autorisée']);
-        } catch (InvalidArgumentException $e) {
+        } 
+        catch (InvalidArgumentException $e) {
             http_response_code(400);
             echo json_encode(['success' => false, 'message' => $e->getMessage()]);
         } catch (PDOException $e) {
