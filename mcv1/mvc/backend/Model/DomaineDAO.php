@@ -29,4 +29,14 @@ class DomaineDAO
         $stmt = $this->getDB()->prepare("INSERT INTO domaines (nom, description) VALUES (?, ?)");
         return $stmt->execute([$nom, $description]);
     }
+
+    public function existeNom(string $nom): bool
+    {
+        $stmt = $this->getDB()->prepare(
+            "SELECT 1 FROM domaines WHERE LOWER(TRIM(nom)) = LOWER(?) LIMIT 1"
+        );
+        $stmt->execute([$nom]);
+
+        return $stmt->fetchColumn() !== false;
+    }
 }

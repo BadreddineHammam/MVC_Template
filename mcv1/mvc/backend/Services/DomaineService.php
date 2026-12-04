@@ -29,6 +29,10 @@ class DomaineService extends BaseService
 
         $this->validateNomLength($nom);
 
+        if ($this->domaine->existeNom($nom)) {
+            throw new InvalidArgumentException("Ce nom de domaine existe déjà");
+        }
+
         $this->domaine->ajouter($nom, $description);
 
         return [

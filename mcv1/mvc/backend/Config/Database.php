@@ -6,7 +6,7 @@ class Database
     private const HOST   = 'localhost';
     private const DBNAME = 'gestion_domaines';
     private const USER   = 'root';
-    private const PASS   = '1855';
+    private const PASS   = 'baba123'; // i fix that now
 
     private static ?PDO $pdo = null;
 
